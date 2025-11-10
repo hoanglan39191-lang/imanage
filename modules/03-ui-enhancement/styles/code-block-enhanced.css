@@ -1,0 +1,376 @@
+/**
+ * 增强代码块样式
+ * Eva 设计系统
+ */
+
+/* ==================== 代码块容器 ==================== */
+.code-block-enhanced {
+  margin: 16px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a1f 0%, #0f0f12 100%);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.code-block-enhanced:hover {
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 20px rgba(124, 58, 237, 0.1);
+}
+
+/* ==================== 代码块头部 ==================== */
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.code-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.code-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==================== 语言标签 ==================== */
+.code-language {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  background: rgba(124, 58, 237, 0.2);
+  color: #c084fc;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(124, 58, 237, 0.3);
+}
+
+/* ==================== 文件名 ==================== */
+.code-filename {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: 'SF Mono', 'Monaco', 'Menlo', monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+
+/* ==================== 统计信息 ==================== */
+.code-stats {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 500;
+}
+
+/* ==================== 操作按钮 ==================== */
+.code-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.code-action-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.code-action-btn:active {
+  transform: scale(0.95);
+}
+
+/* ==================== 复制按钮特殊样式 ==================== */
+.code-copy-btn.code-action-btn {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.3);
+  color: #c084fc;
+}
+
+.code-copy-btn.code-action-btn:hover {
+  background: rgba(124, 58, 237, 0.2);
+  border-color: rgba(124, 58, 237, 0.5);
+  color: #e9d5ff;
+}
+
+.code-copy-icon {
+  font-size: 14px;
+}
+
+/* ==================== 代码内容区域 ==================== */
+.code-content {
+  position: relative;
+  overflow: auto;
+  background: #1e1e1e; /* VS Code 深色背景 */
+}
+
+.code-content::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.code-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.code-content::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.3);
+  border-radius: 4px;
+}
+
+.code-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.5);
+}
+
+/* ==================== 带行号的代码 ==================== */
+.code-with-lines {
+  display: flex;
+}
+
+.code-line-numbers {
+  padding: 16px 0;
+  text-align: right;
+  user-select: none;
+  min-width: 40px;
+  background: rgba(0, 0, 0, 0.2);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.line-number {
+  padding: 0 12px;
+  line-height: 1.6;
+  font-size: 12px;
+  font-family: 'SF Mono', 'Monaco', 'Menlo', monospace;
+  color: rgba(255, 255, 255, 0.3);
+  transition: color 0.2s ease;
+}
+
+.line-number:hover {
+  color: rgba(124, 58, 237, 0.8);
+}
+
+/* ==================== 代码 pre 和 code ==================== */
+.code-pre {
+  margin: 0;
+  padding: 16px;
+  flex: 1;
+  overflow-x: auto;
+  background: transparent;
+}
+
+.code-pre code {
+  display: block;
+  font-family: 'SF Mono', 'Monaco', 'Menlo', 'Consolas', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d4d4d4;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* ==================== 折叠预览 ==================== */
+.code-collapsed-preview {
+  padding: 20px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.code-collapsed-text {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+}
+
+.code-expand-btn {
+  padding: 8px 20px;
+  background: rgba(124, 58, 237, 0.2);
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  border-radius: 6px;
+  color: #c084fc;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.code-expand-btn:hover {
+  background: rgba(124, 58, 237, 0.3);
+  border-color: rgba(124, 58, 237, 0.6);
+  color: #e9d5ff;
+}
+
+/* ==================== Highlight.js 样式覆盖 ==================== */
+.code-block-enhanced .hljs {
+  background: transparent;
+  padding: 0;
+}
+
+.code-block-enhanced .hljs-comment,
+.code-block-enhanced .hljs-quote {
+  color: #6a9955;
+  font-style: italic;
+}
+
+.code-block-enhanced .hljs-keyword,
+.code-block-enhanced .hljs-selector-tag,
+.code-block-enhanced .hljs-literal,
+.code-block-enhanced .hljs-type {
+  color: #569cd6;
+}
+
+.code-block-enhanced .hljs-string,
+.code-block-enhanced .hljs-subst {
+  color: #ce9178;
+}
+
+.code-block-enhanced .hljs-number,
+.code-block-enhanced .hljs-regexp,
+.code-block-enhanced .hljs-variable,
+.code-block-enhanced .hljs-template-variable {
+  color: #b5cea8;
+}
+
+.code-block-enhanced .hljs-function,
+.code-block-enhanced .hljs-title {
+  color: #dcdcaa;
+}
+
+.code-block-enhanced .hljs-params {
+  color: #9cdcfe;
+}
+
+.code-block-enhanced .hljs-built_in,
+.code-block-enhanced .hljs-builtin-name {
+  color: #4ec9b0;
+}
+
+.code-block-enhanced .hljs-tag,
+.code-block-enhanced .hljs-name,
+.code-block-enhanced .hljs-attr {
+  color: #9cdcfe;
+}
+
+.code-block-enhanced .hljs-attribute {
+  color: #ce9178;
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 768px) {
+  .code-header {
+    padding: 8px 12px;
+  }
+
+  .code-header-left {
+    gap: 8px;
+  }
+
+  .code-filename {
+    display: none;
+  }
+
+  .code-stats {
+    display: none;
+  }
+
+  .code-action-btn span:not(.code-copy-icon) {
+    display: none;
+  }
+
+  .code-action-btn {
+    padding: 6px 8px;
+  }
+
+  .code-pre {
+    padding: 12px;
+  }
+
+  .code-pre code {
+    font-size: 12px;
+  }
+}
+
+/* ==================== 打印样式 ==================== */
+@media print {
+  .code-block-enhanced {
+    border: 1px solid #ccc;
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+
+  .code-header-right {
+    display: none;
+  }
+
+  .code-content {
+    max-height: none !important;
+  }
+}
+
+/* ==================== 深色模式优化 ==================== */
+@media (prefers-color-scheme: dark) {
+  .code-block-enhanced {
+    /* 已经是深色样式，无需更改 */
+  }
+}
+
+/* ==================== 选中文本样式 ==================== */
+.code-pre code::selection {
+  background: rgba(124, 58, 237, 0.3);
+  color: #ffffff;
+}
+
+.code-pre code::-moz-selection {
+  background: rgba(124, 58, 237, 0.3);
+  color: #ffffff;
+}
+
+/* ==================== 动画 ==================== */
+@keyframes copySuccess {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.code-copy-btn:active {
+  animation: copySuccess 0.3s ease;
+}
+

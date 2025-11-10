@@ -1,0 +1,447 @@
+/**
+ * Eva 奢侈品级设计系统 - 全局样式
+ * 
+ * 严格遵循公共知识库的 UI 设计规范
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================== CSS 变量定义 ==================== */
+:root {
+  /* 背景层级 */
+  --bg-primary: #0A0A0B;
+  --bg-secondary: #161618;
+  --bg-tertiary: #1C1C1F;
+  --bg-card: rgba(22, 22, 24, 0.8);
+  --bg-overlay: rgba(10, 10, 11, 0.95);
+
+  /* 香槟金 */
+  --accent-gold: #D4AF37;
+  --accent-gold-light: #E8D5A6;
+  --accent-gold-dark: #B8941F;
+  --accent-hover: #E5C158;
+
+  /* 文本颜色 */
+  --text-primary: #FAFAF9;
+  --text-secondary: #B8B8B0;
+  --text-tertiary: #78787A;
+
+  /* 边框 */
+  --border-subtle: rgba(212, 175, 55, 0.08);
+  --border-normal: rgba(250, 250, 249, 0.1);
+  --border-accent: rgba(212, 175, 55, 0.3);
+
+  /* 动画 */
+  --transition-elegant: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ==================== 基础样式 ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Futura', 'Helvetica Neue', 'Arial', sans-serif;
+  font-size: 16px;
+  line-height: 1.618;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== 标题样式（襯線字體）==================== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Didot', 'Bodoni MT', 'Georgia', serif;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent-gold);
+}
+
+h1 { font-size: 2.488rem; line-height: 1.2; }
+h2 { font-size: 2.074rem; line-height: 1.2; }
+h3 { font-size: 1.728rem; line-height: 1.4; }
+h4 { font-size: 1.44rem; line-height: 1.4; }
+h5 { font-size: 1.2rem; line-height: 1.618; }
+h6 { font-size: 1rem; line-height: 1.618; }
+
+/* ==================== 滚动条美化 ==================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-normal);
+  border-radius: 4px;
+  transition: background 0.4s var(--transition-elegant);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-accent);
+}
+
+/* ==================== 选中文本样式 ==================== */
+::selection {
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+}
+
+/* ==================== 组件基础样式 ==================== */
+
+/* 毛玻璃效果 */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+}
+
+/* 卡片 */
+.card {
+  background: rgba(22, 22, 24, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 32px;
+  transition: all 0.4s var(--transition-elegant);
+}
+
+.card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* 按钮基础 */
+.btn {
+  padding: 16px 32px;
+  border-radius: 4px;
+  font-family: 'Futura', 'Helvetica Neue', sans-serif;
+  font-size: 0.833rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.4s var(--transition-elegant);
+  border: none;
+  outline: none;
+}
+
+/* 主要按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-gold-dark) 0%, var(--accent-gold) 100%);
+  color: var(--bg-primary);
+  border: 1px solid var(--accent-gold);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-hover) 100%);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-accent);
+  color: var(--accent-gold);
+}
+
+/* 输入框 */
+.input {
+  width: 100%;
+  padding: 16px;
+  background: rgba(22, 22, 24, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-family: 'Futura', 'Helvetica Neue', sans-serif;
+  font-size: 0.833rem;
+  transition: all 0.4s var(--transition-elegant);
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+  background: rgba(22, 22, 24, 0.9);
+}
+
+.input::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* 文本域 */
+.textarea {
+  @apply input;
+  resize: vertical;
+  min-height: 120px;
+  font-family: inherit;
+}
+
+/* ==================== Markdown 样式 ==================== */
+.markdown {
+  font-size: 0.833rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.markdown p {
+  margin-bottom: 16px;
+}
+
+.markdown a {
+  color: var(--accent-gold);
+  text-decoration: none;
+  transition: color 0.4s var(--transition-elegant);
+}
+
+.markdown a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+.markdown code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', monospace;
+  font-size: 0.694rem;
+  padding: 2px 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  color: var(--accent-gold-light);
+}
+
+.markdown pre {
+  margin: 24px 0;
+  padding: 24px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.markdown pre code {
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.markdown blockquote {
+  margin: 24px 0;
+  padding-left: 24px;
+  border-left: 3px solid var(--accent-gold);
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 16px 0;
+  padding-left: 32px;
+}
+
+.markdown li {
+  margin: 8px 0;
+}
+
+.markdown table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+}
+
+.markdown table th,
+.markdown table td {
+  padding: 12px 16px;
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.markdown table th {
+  background: var(--bg-secondary);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ==================== 代码高亮（GitHub Dark 主题）==================== */
+.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 0;
+  background: transparent;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #6e7681;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-type {
+  color: #ff7b72;
+}
+
+.hljs-string,
+.hljs-meta-string {
+  color: #a5d6ff;
+}
+
+.hljs-number,
+.hljs-literal {
+  color: #79c0ff;
+}
+
+.hljs-function,
+.hljs-title {
+  color: #d2a8ff;
+}
+
+.hljs-variable {
+  color: #ffa657;
+}
+
+.hljs-attr {
+  color: #79c0ff;
+}
+
+/* ==================== 动画 ==================== */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  }
+}
+
+.animate-slideIn {
+  animation: slideIn 0.4s var(--transition-elegant);
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s var(--transition-elegant);
+}
+
+.animate-glow {
+  animation: glow 2s var(--transition-elegant) infinite;
+}
+
+/* ==================== 工具类 ==================== */
+.text-gradient {
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.border-gradient {
+  position: relative;
+}
+
+.border-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+  }
+
+  .input {
+    padding: 12px;
+  }
+}
+
+/* ==================== 无障碍 ==================== */
+.focus-visible:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ==================== 打印样式 ==================== */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .no-print {
+    display: none;
+  }
+}
+

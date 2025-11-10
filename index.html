@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  
+  <!-- iManage Chat - 智能项目管理 -->
+  <title>iManage Chat</title>
+  
+  <!-- 性能优化 -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  
+  <!-- 安全策略 -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline';
+    img-src 'self' data: https:;
+    connect-src 'self' http://54.198.95.211:3080 ws://54.198.95.211:3080 https://bedrock-runtime.us-east-1.amazonaws.com;
+    font-src 'self';
+  " />
+  
+  <!-- 描述 -->
+  <meta name="description" content="Eva 奢侈品级 AI 对话应用" />
+  <meta name="theme-color" content="#0A0A0B" />
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
+

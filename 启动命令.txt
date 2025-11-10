@@ -1,0 +1,7 @@
+复制下面2行，粘贴到终端，按回车：
+
+cd "/Users/yalinwang/Desktop/claude新工作盤/iManage-Chat-v2.0"
+npm run dev
+
+就这么简单！
+

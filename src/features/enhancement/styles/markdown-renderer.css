@@ -1,0 +1,286 @@
+/**
+ * Markdown 渲染器样式
+ * Eva 设计系统
+ */
+
+/* ==================== Markdown 容器 ==================== */
+.markdown-renderer {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  line-height: 1.7;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* ==================== 标题 ==================== */
+.markdown-renderer h1,
+.markdown-renderer h2,
+.markdown-renderer h3,
+.markdown-renderer h4,
+.markdown-renderer h5,
+.markdown-renderer h6 {
+  margin: 24px 0 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.markdown-renderer h1 {
+  font-size: 28px;
+  border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+  padding-bottom: 12px;
+}
+
+.markdown-renderer h2 {
+  font-size: 24px;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+  padding-bottom: 10px;
+}
+
+.markdown-renderer h3 {
+  font-size: 20px;
+}
+
+.markdown-renderer h4 {
+  font-size: 18px;
+}
+
+.markdown-renderer h5 {
+  font-size: 16px;
+}
+
+.markdown-renderer h6 {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ==================== 段落 ==================== */
+.markdown-renderer p {
+  margin: 12px 0;
+}
+
+/* ==================== 链接 ==================== */
+.markdown-renderer a {
+  color: #a78bfa;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+  transition: all 0.2s ease;
+}
+
+.markdown-renderer a:hover {
+  color: #c084fc;
+  border-bottom-color: rgba(192, 132, 252, 0.6);
+}
+
+/* ==================== 列表 ==================== */
+.markdown-renderer ul,
+.markdown-renderer ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+.markdown-renderer li {
+  margin: 6px 0;
+}
+
+.markdown-renderer ul {
+  list-style: disc;
+}
+
+.markdown-renderer ol {
+  list-style: decimal;
+}
+
+.markdown-renderer li::marker {
+  color: #a78bfa;
+}
+
+/* ==================== 嵌套列表 ==================== */
+.markdown-renderer ul ul,
+.markdown-renderer ol ul,
+.markdown-renderer ul ol,
+.markdown-renderer ol ol {
+  margin: 4px 0;
+}
+
+/* ==================== 引用 ==================== */
+.markdown-renderer blockquote {
+  margin: 16px 0;
+  padding: 12px 20px;
+  border-left: 4px solid #7c3aed;
+  background: rgba(124, 58, 237, 0.08);
+  border-radius: 0 8px 8px 0;
+}
+
+.markdown-renderer blockquote p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==================== 行内代码 ==================== */
+.markdown-renderer code:not(.hljs) {
+  padding: 2px 6px;
+  background: rgba(124, 58, 237, 0.15);
+  color: #e9d5ff;
+  font-family: 'SF Mono', 'Monaco', 'Menlo', monospace;
+  font-size: 0.9em;
+  border-radius: 4px;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+}
+
+/* ==================== 水平线 ==================== */
+.markdown-renderer hr {
+  margin: 24px 0;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==================== 表格 ==================== */
+.markdown-renderer table {
+  width: 100%;
+  margin: 16px 0;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.markdown-renderer thead {
+  background: rgba(124, 58, 237, 0.15);
+}
+
+.markdown-renderer th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 2px solid rgba(124, 58, 237, 0.3);
+}
+
+.markdown-renderer td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.markdown-renderer tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown-renderer tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ==================== 图片 ==================== */
+.markdown-renderer img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 16px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==================== 任务列表 ==================== */
+.markdown-renderer input[type="checkbox"] {
+  margin-right: 8px;
+  cursor: pointer;
+  accent-color: #7c3aed;
+}
+
+.markdown-renderer li:has(input[type="checkbox"]) {
+  list-style: none;
+  margin-left: -24px;
+}
+
+/* ==================== 强调和粗体 ==================== */
+.markdown-renderer strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.markdown-renderer em {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==================== 删除线 ==================== */
+.markdown-renderer del {
+  text-decoration: line-through;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ==================== 脚注 ==================== */
+.markdown-renderer sup {
+  font-size: 0.75em;
+  vertical-align: super;
+}
+
+/* ==================== Details/Summary ==================== */
+.markdown-renderer details {
+  margin: 16px 0;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.markdown-renderer summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #a78bfa;
+  user-select: none;
+}
+
+.markdown-renderer summary:hover {
+  color: #c084fc;
+}
+
+/* ==================== 键盘按键 ==================== */
+.markdown-renderer kbd {
+  padding: 3px 8px;
+  font-size: 0.85em;
+  font-family: 'SF Mono', 'Monaco', 'Menlo', monospace;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* ==================== 响应式 ==================== */
+@media (max-width: 768px) {
+  .markdown-renderer {
+    font-size: 14px;
+  }
+
+  .markdown-renderer h1 {
+    font-size: 24px;
+  }
+
+  .markdown-renderer h2 {
+    font-size: 20px;
+  }
+
+  .markdown-renderer h3 {
+    font-size: 18px;
+  }
+
+  .markdown-renderer table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* ==================== 打印样式 ==================== */
+@media print {
+  .markdown-renderer {
+    color: #000;
+  }
+
+  .markdown-renderer a {
+    color: #0066cc;
+    text-decoration: underline;
+  }
+
+  .markdown-renderer code {
+    border: 1px solid #ccc;
+  }
+}
+
